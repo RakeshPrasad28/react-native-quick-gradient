@@ -1,5 +1,8 @@
 # react-native-quick-gradient
 
+[![npm version](https://badge.fury.io/js/react-native-quick-gradient.svg)](https://badge.fury.io/js/react-native-quick-gradient)
+[![GitHub](https://img.shields.io/badge/GitHub-RakeshPrasad28%2Freact--native--quick--gradient-blue)](https://github.com/RakeshPrasad28/react-native-quick-gradient)
+
 A lightweight, **Fabric-native** `<LinearGradient />` component for React Native **0.76+**.  
 Drop-in replacement for `react-native-linear-gradient` with full **New Architecture** support.
 

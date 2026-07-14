@@ -6,7 +6,8 @@ Pod::Spec.new do |s|
   s.name         = "RNQuickGradient"
   s.version      = package['version']
   s.summary      = package['description']
-  s.homepage     = package['repository']['url'] || "https://github.com/"
+  s.homepage     = package['homepage'] || (package['repository'] ? package['repository']['url'] : nil)
+  s.homepage     = "https://github.com/react-native-quick-gradient" if s.homepage.nil? || s.homepage.empty?
   s.license      = package['license']
   s.author       = package['author'] || "Author"
   s.platforms    = { :ios => "13.4" }

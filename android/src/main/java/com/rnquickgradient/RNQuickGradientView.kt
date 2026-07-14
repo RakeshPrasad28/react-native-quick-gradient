@@ -5,11 +5,15 @@ import android.graphics.Canvas
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Shader
-import android.view.View
+import com.facebook.react.views.view.ReactViewGroup
 import kotlin.math.cos
 import kotlin.math.sin
 
-class RNQuickGradientView(context: Context) : View(context) {
+class RNQuickGradientView(context: Context) : ReactViewGroup(context) {
+
+    init {
+        setWillNotDraw(false) // Required for ViewGroups to trigger onDraw
+    }
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private var colors: IntArray = intArrayOf()

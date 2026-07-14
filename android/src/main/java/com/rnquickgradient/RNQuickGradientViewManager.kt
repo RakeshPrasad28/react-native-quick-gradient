@@ -2,7 +2,7 @@ package com.rnquickgradient
 
 import com.facebook.react.bridge.ReadableArray
 import com.facebook.react.module.annotations.ReactModule
-import com.facebook.react.uimanager.SimpleViewManager
+import com.facebook.react.uimanager.ViewGroupManager
 import com.facebook.react.uimanager.ThemedReactContext
 import com.facebook.react.uimanager.ViewManagerDelegate
 import com.facebook.react.uimanager.annotations.ReactProp
@@ -11,7 +11,7 @@ import com.facebook.react.viewmanagers.RNQuickGradientViewManagerInterface
 
 @ReactModule(name = RNQuickGradientViewManager.NAME)
 class RNQuickGradientViewManager :
-    SimpleViewManager<RNQuickGradientView>(),
+    ViewGroupManager<RNQuickGradientView>(),
     RNQuickGradientViewManagerInterface<RNQuickGradientView> {
 
     companion object {
