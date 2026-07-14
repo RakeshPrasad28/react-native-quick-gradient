@@ -1,0 +1,20 @@
+# Source
+tsconfig.json
+babel.config.js
+
+# Development
+node_modules/
+example/
+.github/
+.vscode/
+
+# Build artifacts
+*.tgz
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db

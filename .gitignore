@@ -1,0 +1,44 @@
+# Dependencies
+node_modules/
+
+# Build output
+lib/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# npm
+*.tgz
+.npm
+
+# Logs
+*.log
+npm-debug.log*
+
+# Turborepo
+.turbo/
+
+# iOS
+ios/Pods/
+ios/build/
+*.xcworkspace
+*.xcuserdata
+
+# Android
+android/build/
+android/.gradle/
+android/local.properties
+*.apk
+*.aab
+
+# Misc
+.env
+.env.*
