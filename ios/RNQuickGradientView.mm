@@ -5,7 +5,6 @@
 
 #ifdef RCT_NEW_ARCH_ENABLED
 
-#import <React/RCTConversions.h>
 #import <React/RCTFabricComponentsPlugins.h>
 #import <react/renderer/components/RNQuickGradientSpec/ComponentDescriptors.h>
 #import <react/renderer/components/RNQuickGradientSpec/Props.h>
@@ -63,19 +62,14 @@ using namespace facebook::react;
 {
   const auto &newViewProps = *std::static_pointer_cast<const RNQuickGradientViewProps>(props);
 
-  // Colors
+  // Colors — unpack ARGB Int32 from codegen directly into UIColor.
+  // This avoids SharedColor / RCTConversions which changed across RN versions.
   NSMutableArray *cgColors = [NSMutableArray new];
   for (const auto &color : newViewProps.colors) {
-    UIColor *uiColor = RCTUIColorFromSharedColor(
-      facebook::react::SharedColor(std::make_shared<facebook::react::Color>(
-        facebook::react::colorFromComponents({
-          .red = (float)((color >> 16) & 0xFF) / 255.0f,
-          .green = (float)((color >> 8) & 0xFF) / 255.0f,
-          .blue = (float)(color & 0xFF) / 255.0f,
-          .alpha = (float)((color >> 24) & 0xFF) / 255.0f
-        })
-      ))
-    );
+    UIColor *uiColor = [UIColor colorWithRed:((color >> 16) & 0xFF) / 255.0
+                                       green:((color >> 8) & 0xFF) / 255.0
+                                        blue:(color & 0xFF) / 255.0
+                                       alpha:((color >> 24) & 0xFF) / 255.0];
     if (uiColor) {
       [cgColors addObject:(id)uiColor.CGColor];
     }

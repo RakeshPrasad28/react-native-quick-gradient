@@ -1,6 +1,6 @@
 {
   "name": "react-native-quick-gradient",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Fabric-native LinearGradient for React Native 0.76+. Drop-in replacement with New Architecture support.",
   "main": "lib/commonjs/index.js",
   "module": "lib/module/index.js",
@@ -63,6 +63,11 @@
     "jsSrcsDir": "src",
     "android": {
       "javaPackageName": "com.rnquickgradient"
+    },
+    "ios": {
+      "componentProvider": {
+        "RNQuickGradientView": "RNQuickGradientView"
+      }
     }
   },
   "repository": {
@@ -71,5 +76,6 @@
   },
   "bugs": {
     "url": "https://github.com/RakeshPrasad28/react-native-quick-gradient/issues"
-  }
+  },
+  "react-native": "src/index.ts"
 }
